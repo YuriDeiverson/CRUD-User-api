@@ -8,9 +8,8 @@ const router = Router();
 router.post("/register", register);
 router.post("/login", login);
 
-
-router.get("/", listUsers); 
-
+// --- Rotas Privadas ---
+router.get("/", verifyToken, listUsers); 
 router.put("/:id", verifyToken, update);
 router.delete("/:id", verifyToken, remove);
 
